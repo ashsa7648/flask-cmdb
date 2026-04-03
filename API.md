@@ -2,7 +2,7 @@
 
 ## 基础信息
 
-- **Base URL**: `http://192.168.101.132:5000/api`
+- **Base URL**: `http://127.0.0.1:5000/api`
 - **Content-Type**: `application/json`
 
 ---
@@ -310,7 +310,7 @@
 
 ```bash
 # 1. 创建主机（填写基本信息和 SSH 信息）
-curl -X POST http://192.168.101.132:5000/api/hosts \
+curl -X POST http://127.0.0.1:5000/api/hosts \
   -H "Content-Type: application/json" \
   -d '{
     "hostname": "new-server-01",
@@ -321,7 +321,7 @@ curl -X POST http://192.168.101.132:5000/api/hosts \
   }'
 
 # 2. 自动采集（使用返回的 host_id）
-curl -X POST http://192.168.101.132:5000/api/hosts/10/collect \
+curl -X POST http://127.0.0.1:5000/api/hosts/10/collect \
   -H "Content-Type: application/json" \
   -d '{
     "ssh_port": 22,
@@ -334,7 +334,7 @@ curl -X POST http://192.168.101.132:5000/api/hosts/10/collect \
 ### 2. 使用 SSH 密钥采集
 
 ```bash
-curl -X POST http://192.168.101.132:5000/api/hosts/10/collect \
+curl -X POST http://127.0.0.1:5000/api/hosts/10/collect \
   -H "Content-Type: application/json" \
   -d '{
     "ssh_user": "root",
