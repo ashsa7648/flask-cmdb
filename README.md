@@ -1,4 +1,9 @@
 # CMDB - 主机资产管理系统
+<img width="2059" height="1272" alt="image" src="https://github.com/user-attachments/assets/b02efc05-6a16-4ed5-954f-327905a8b1da" />
+<img width="2104" height="1009" alt="image" src="https://github.com/user-attachments/assets/b6ec6cc2-b070-4dbf-8f51-f619a56833b2" />
+<img width="1941" height="1287" alt="image" src="https://github.com/user-attachments/assets/40bb3190-b16d-4b00-8c2b-6b4857b851e3" />
+<img width="1678" height="1219" alt="image" src="https://github.com/user-attachments/assets/90998473-eb1d-4a21-81bd-03e3759b7989" />
+
 
 一个基于 Vue 3 + Flask + MySQL 的主机资产管理系统，支持主机信息管理、SSH 自动采集、实时状态检测等功能。
 
