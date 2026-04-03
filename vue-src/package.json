@@ -1,0 +1,16 @@
+{
+  "name": "cmdb-vue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "^6.0.5",
+    "vite": "^8.0.0",
+    "vue": "^3.5.30"
+  }
+}

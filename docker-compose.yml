@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # MySQL 数据库
+  mysql:
+    image: mysql:5.7
+    container_name: cmdb-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: cmdb_root_password
+      MYSQL_DATABASE: cmdb
+      MYSQL_USER: cmdb
+      MYSQL_PASSWORD: cmdb_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - cmdb-network
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  # Flask 应用
+  flask:
+    build:
+      context: ./app
+      dockerfile: ../Dockerfile
+    container_name: cmdb-flask
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_USER: cmdb
+      DB_PASSWORD: cmdb_password
+      DB_NAME: cmdb
+    volumes:
+      - ./app:/app
+      - ./logs:/app/logs
+    ports:
+      - "5000:5000"
+    networks:
+      - cmdb-network
+    command: python app.py
+
+  # Nginx (可选)
+  nginx:
+    image: nginx:alpine
+    container_name: cmdb-nginx
+    restart: unless-stopped
+    depends_on:
+      - flask
+    ports:
+      - "80:80"
+    volumes:
+      - ./static:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - cmdb-network
+
+volumes:
+  mysql_data:
+
+networks:
+  cmdb-network:
+    driver: bridge

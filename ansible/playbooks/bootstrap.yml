@@ -1,0 +1,51 @@
+---
+# CMDB 基础配置 Playbook
+# 使用动态 inventory 从 CMDB 获取主机信息
+
+- name: Bootstrap CMDB Managed Hosts
+  hosts: online
+  become: yes
+  gather_facts: yes
+  
+  tasks:
+    - name: Show CMDB host info
+      debug:
+        msg: |
+          ========================================
+          Host: {{ cmdb_hostname }}
+          IP: {{ ansible_host }}
+          OS: {{ cmdb_os }}
+          CPU: {{ cmdb_cpu_cores }} cores
+          Memory: {{ cmdb_memory_gb }} GB
+          Disk: {{ cmdb_disk_gb }} GB
+          Environment: {{ cmdb_environment }}
+          Location: {{ cmdb_location }}
+          Owner: {{ cmdb_owner }}
+          ========================================
+
+    - name: Install common packages
+      yum:
+        name:
+          - vim
+          - wget
+          - curl
+          - net-tools
+        state: present
+      when: cmdb_os is match(".*CentOS.*|.*RedHat.*")
+
+    - name: Set timezone to Asia/Shanghai
+      timezone:
+        name: Asia/Shanghai
+
+    - name: Ensure NTP is configured
+      yum:
+        name: chrony
+        state: present
+      when: cmdb_os is match(".*CentOS.*|.*RedHat.*")
+
+    - name: Start and enable chronyd
+      service:
+        name: chronyd
+        state: started
+        enabled: yes
+      when: cmdb_os is match(".*CentOS.*|.*RedHat.*")

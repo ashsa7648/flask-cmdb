@@ -1,0 +1,22 @@
+# App 目录的 .gitignore
+# 用于排除敏感文件和构建产物
+
+# 加密密钥（绝对不要提交！）
+.encryption_key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 日志
+*.log
+
+# 数据库
+*.db
+*.sqlite3
+
+# 临时文件
+*.tmp
+*.bak
